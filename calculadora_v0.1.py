@@ -1,10 +1,10 @@
 from tkinter import *
-from logica.defs.adicao import adicao
-from logica.defs.subtracao import subtracao
-from logica.defs.multiplicacao import multiplicacao
-from logica.defs.divisao import divisao
-from logica.defs.raiz import raiz
-from logica.defs.potenciacao import potenciacao
+from logica.operacoes.adicao import adicao
+from logica.operacoes.subtracao import subtracao
+from logica.operacoes.multiplicacao import multiplicacao
+from logica.operacoes.divisao import divisao
+from logica.operacoes.raiz import raiz
+from logica.operacoes.potenciacao import potenciacao
 
 ''' VARIAVEIS '''
 #Definindo cores
@@ -37,11 +37,11 @@ def type_op(op_logico): # Aciona o operador logico e guarda o ultimo numero em u
   
   n_temporario = n # Guarda a variavel 'n' temporariamente
   
-  # if operador == '.':
-  #   n_anterior = str(n_temporario)
-  #   n = ''
-  #   print('N_ANTERIOR', n_anterior)
-  if n_anterior != '':
+  if operador == '.':
+    n_anterior = str(n_temporario) + operador
+    n = ''
+    print('N_ANTERIOR', n_anterior)
+  elif n_anterior != '':
     n_anterior = resultado
     n = '' # Redefine a variavel 'n'
   elif n_temporario != 0:
@@ -77,7 +77,7 @@ janela.title('CALCULADORA') #Titulo
 janela.geometry('250x350') #Tamanho da janela
 janela.config(bg=cinza_claro) #Cor
 
-# janela.iconphoto(False, PhotoImage(file='logo.png')) # Icone da Janela
+janela.iconphoto(False, PhotoImage(file='logo.png')) # Icone da Janela
 janela.resizable(width=False,height=False) # Redimensionavel 
 
 tela_resultado = Frame(janela, highlightbackground='black', highlightthickness=1, bd=0, bg='white')

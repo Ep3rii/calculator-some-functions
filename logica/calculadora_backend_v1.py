@@ -1,12 +1,13 @@
 # Criar nova calculadora para ler um calculo e dar o resultado
 
-from defs.adicao import adicao
-from defs.subtracao import subtracao
-from defs.multiplicacao import multiplicacao
-from defs.divisao import divisao
-from defs.potenciacao import potenciacao
-from defs.raiz import raiz
+from operacoes.adicao import adicao
+from operacoes.subtracao import subtracao
+from operacoes.multiplicacao import multiplicacao
+from operacoes.divisao import divisao
+from operacoes.potenciacao import potenciacao
+from operacoes.raiz import raiz
 
+# Variaveis
 n1 = 0
 n3 = 0
 resultado = 0
@@ -14,6 +15,7 @@ historico = []
 operacao1 = ""
 operacao2 = ""
 
+# Sistema
 while(True):
     
     n3 = 0
@@ -137,5 +139,5 @@ while(True):
             
         print()
         
-    elif operacao1 == "exit" and "sair":
+    elif operacao1 == "EXIT" and "SAIR":
         break
